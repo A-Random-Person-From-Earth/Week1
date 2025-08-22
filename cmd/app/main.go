@@ -4,9 +4,15 @@ import (
     "fmt"
     "github.com/A-Random-Person-From-Earth/go-camp/internal/config"  
     "github.com/A-Random-Person-From-Earth/go-camp/internal/server" 
+    "github.com/A-Random-Person-From-Earth/go-camp/internal/db"
 )
 
 func main() {
+    if err := db.Connect(); err != nil {
+	fmt.Printf("Database connection failer:%v\n", err)
+	return
+    }
+    defer db.Close()
     
     cfg, err := config.Load()
     if err != nil {
